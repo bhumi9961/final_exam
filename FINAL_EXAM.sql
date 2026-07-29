@@ -164,7 +164,15 @@ GROUP BY customer_id;
 
 
 --  Show total revenue generated per category.
-
+SELECT
+    c.category_name,
+    SUM(oi.subtotal) AS total_revenue
+FROM categories c
+INNER JOIN products p
+    ON c.category_id = p.category_id
+INNER JOIN order_items oi
+    ON p.product_id = oi.product_id
+GROUP BY c.category_name;
 
 
 -- 5. Use Aggregate Functions (SUM, AVG, MAX, MIN, COUNT)
@@ -173,7 +181,16 @@ SELECT SUM(total_amount) AS total_revenue
 FROM orders;
 
 -- Identify the most purchased product.
-
+SELECT
+    p.product_id,
+    p.name,
+    SUM(oi.qunatity) AS total_quantity_sold
+FROM products p
+INNER JOIN order_items oi
+ON p.product_id = oi.product_id
+GROUP BY p.product_id, p.name
+ORDER BY total_quantity_sold DESC
+LIMIT 1;
 
 --  Calculate the average order value.
 SELECT AVG(total_amount) AS average_order_value
